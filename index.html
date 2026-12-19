@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agenda · Consultorio Dra. Ejemplo</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/dayjs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dayjs@1.11.13/locale/es.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Consultorio Dra. Ejemplo</p>
+      <h1>Agenda de citas</h1>
+    </div>
+    <p class="today" id="today"></p>
+  </header>
+
+  <main class="layout">
+    <section class="card">
+      <h2>Nueva cita</h2>
+      <form id="form">
+        <label>Paciente
+          <input name="paciente" required placeholder="Nombre completo">
+        </label>
+        <label>Teléfono (WhatsApp)
+          <input name="telefono" required placeholder="81 1234 5678">
+        </label>
+        <div class="two">
+          <label>Fecha
+            <input name="fecha" type="date" required>
+          </label>
+          <label>Hora
+            <input name="hora" type="time" required>
+          </label>
+        </div>
+        <label>Motivo
+          <select name="motivo">
+            <option>Primera consulta</option>
+            <option>Seguimiento</option>
+            <option>Resultados</option>
+          </select>
+        </label>
+        <button type="submit">Agendar</button>
+        <p class="msg" id="msg" role="status"></p>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>Próximas citas</h2>
+        <button type="button" class="ghost" id="reset">Restaurar datos de ejemplo</button>
+      </div>
+      <ul id="list" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
